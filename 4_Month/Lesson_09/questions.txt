@@ -1,0 +1,149 @@
+RAG QUESTIONS AND ANSWERS
+
+==================================================
+
+Savol 1: Indexing va Retrieval pipeline qanday farqi bor?
+
+Javob: Indexing user savol bermasdan oldin bajariladi. Unda document load qilinadi, chunking qilinadi, embedding olinadi va Vector DB ga saqlanadi. Retrieval esa user savol bergandan keyin ishlaydi. Unda query embedding olinadi, Vector Search qilinadi, Top-K chunk topiladi va LLM ga beriladi.
+
+--------------------------------------------------
+
+Savol 2: Vector Search nima?
+
+Javob: Bu textni sozlari bilan emas, manosi bilan qidirish. Query vector ga aylantiriladi va Vector DB dagi vector lar bilan solishtiriladi. Manosi eng yaqin vector lar natija bolib qaytadi.
+
+--------------------------------------------------
+
+Savol 3: Qdrant qanday ishlaydi?
+
+Javob: Qdrant bu Vector DB. U vector larni va ular bilan birga payload ni (text, file name, page number) saqlaydi. Query vector kelganda uni saqlangan vector lar bilan solishtiradi va eng yaqin chunk larni similarity score bilan qaytaradi.
+
+--------------------------------------------------
+
+Savol 4: RAG ning asosiy afzalliklarini aytib bering.
+
+Javob:
+- LLM ni qayta train qilmasdan yangi malumot berish mumkin.
+- Hallucination kamayadi, chunki LLM document ga asoslanadi.
+- Private data bilan ishlash mumkin.
+- Javobning source ini korsatish mumkin.
+- Fine-tuning dan arzonroq va moslashuvchan.
+
+--------------------------------------------------
+
+Savol 5: Similarity score = 0.9 bu nimani anglatadi?
+
+Javob: Chunk ning manosi query ga juda yaqin degani. Lekin bu javob 100% togri degani emas, faqat vector lar bir-biriga yaqin.
+
+--------------------------------------------------
+
+Savol 6: Chunking va Overlapping qanday farqi bor?
+
+Javob: Chunking bu katta document ni kichik qismlarga (chunk) bolish. Overlapping bu keyingi chunk ning boshiga oldingi chunk ning oxiridan bir qismini qayta qoshish. Shunda chunk chegarasida mano uzilib qolmaydi.
+
+--------------------------------------------------
+
+Savol 7: Retriever nimani topadi va LLM ga nimani otkazadi?
+
+Javob: Retriever Vector DB dan query ga eng mos chunk larni topadi. LLM ga esa Retrieved Context, User Question va System Instruction dan iborat prompt otkaziladi.
+
+--------------------------------------------------
+
+Savol 8: strip() ning vazifasi nima?
+
+Javob: Python da text ning boshidagi va oxiridagi bosh joylarni (space, newline) olib tashlaydi. Chunking dan oldin text ni tozalashda ishlatiladi.
+
+--------------------------------------------------
+
+Savol 9: Top-K retrieval da K = 4 degani qanday manoni anglatadi?
+
+Javob: Search natijasidan eng mos 4 ta chunk olinadi va LLM ga beriladi.
+
+--------------------------------------------------
+
+Savol 10: Query Embedding bosqichida nega Indexing dagi aynan o sha embedding model ishlatilishi shart? Boshqa model ishlatsak nima boladi?
+
+Javob: Har bir embedding model vector larni uzining vector space ida joylashtiradi. Boshqa model ishlatsak, query vector va saqlangan vector lar bir-biriga mos kelmaydi. Similarity notogri chiqadi va Retrieval kerakli chunk ni topa olmaydi. Vector dimension har xil bolsa, umuman error beradi.
+
+--------------------------------------------------
+
+Savol 11: Similarity Search da score = 0.85 va score = 0.15 nimani anglatadi? Qaysi chunk savolga kproq mos?
+
+Javob: Score 0.85 chunk query ga juda yaqin degani. Score 0.15 esa deyarli aloqasiz degani. Score 0.85 bolgan chunk savolga kproq mos.
+
+--------------------------------------------------
+
+Savol 12: min_score = 0.3 nima uchun kerak? Agar hech bir chunk 0.3 dan yuqori bolmasa, tizim nima qiladi?
+
+Javob: min_score past similarity li (aloqasiz) chunk larni filter qilib tashlaydi. Agar hech bir chunk 0.3 dan yuqori bolmasa, system LLM ga keraksiz context bermaydi va malumot topilmadi deb javob qaytaradi. Bu hallucination dan saqlaydi.
+
+--------------------------------------------------
+
+Savol 13: Prompt Construction da system prompt LLM ga qanday qoida beradi va bu qoida nima uchun muhim?
+
+Javob: System prompt LLM ga masalan shunday qoida beradi: faqat berilgan context dan foydalan, context da yoq bolsa bilmayman de, source korsat. Bu qoida muhim, chunki LLM ning uz bilimidan uydirma javob yozishini (hallucination) oldini oladi.
+
+--------------------------------------------------
+
+Savol 14: Javobdagi [1], [2], [3] belgilari nimani bildiradi va ular foydalanuvchiga nima uchun kerak?
+
+Javob: Bu citation, yani javob qaysi chunk (source) dan olingani. User javobni source dan tekshirib kora oladi va systemga ishonchi oshadi.
+
+--------------------------------------------------
+
+Savol 15: RAG system qurayotganimizda user bergan savolga javobni LLM model organishi kerakmi yoki yoq? Javobni izohlang.
+
+Javob: Yoq. RAG da LLM ni qayta train qilish shart emas. Javob Retrieval orqali topilgan Retrieved Context dan olinadi. LLM faqat shu context ni oqib, System Instruction asosida javob yozadi. Malumot yangilansa, document ni qayta index qilish yetarli.
+
+--------------------------------------------------
+
+Savol 16: RAG system qurish LLM 100% javobni togri chiqaradi. Bu gap togrimi? Javobingizni izohlang.
+
+Javob: Yoq, togri emas. Retrieval kerakli chunk ni topmasligi mumkin, document ning uzi xato bolishi mumkin, LLM esa context ni notogri tushunishi yoki hallucination qilishi mumkin. RAG xatoni kamaytiradi, lekin 0 qilmaydi. Shuning uchun RAG Evaluation kerak.
+
+--------------------------------------------------
+
+Savol 17: Cosine similarity 0.9 degani bu javobning 90% ehtimoli bor degani? Javobingizni asoslang.
+
+Javob: Yoq. Cosine similarity faqat ikki vector ning yonalishi qanchalik yaqinligini korsatadi. Bu probability emas va javobning togriligini bildirmaydi. Masalan, chunk query ga manoviy yaqin bolishi mumkin, lekin ichida notogri yoki eskirgan malumot bolishi mumkin.
+
+--------------------------------------------------
+
+Savol 18: RAG nima? Eng qisqa javob bering.
+
+Javob: RAG relevant malumotni topadi va LLM ning inputiga qoyadi, LLM esa shu dalil asosida javob beradi.
+
+--------------------------------------------------
+
+Savol 19: LLM ning context window i nima?
+
+Javob: LLM bir vaqtda kora oladigan maksimal token soni (input va output birga). Undan ortiq text sigmaydi, shuning uchun RAG da faqat kerakli chunk lar yuboriladi.
+
+--------------------------------------------------
+
+Savol 20: Retrieved qism dokon ochilishini 25 Yanvar deyapti, lekin LLM 25 Dekabr qilib chiqardi. Bunda qanday xatolik bor?
+
+Javob: Bu hallucination (Faithfulness xatosi). Retrieval togri ishladi, muammo Generation da: LLM context ga sodiq qolmadi. Yechim: System Instruction ni aniqlashtirish (faqat context dan foydalan), temperature ni pasaytirish va Faithfulness ni tekshirish.
+
+--------------------------------------------------
+
+Savol 21: 2 ta PDF Document bor. Birinchisida text ni select va copy qila olamiz. Ikkinchisi scan qilingan, shuning uchun copy qila olmaymiz. Chunking dan oldin ishlatsa boladigan text larni qanday ajratib olamiz?
+
+Javob: Birinchi PDF dan text ni PDF parser bilan toqridan-togri olamiz. Ikkinchi PDF rasm bolgani uchun OCR ishlatamiz (rasmdagi text ni text ga aylantirish). Keyin ikkalasini ham tozalaymiz (strip(), ortiqcha belgilarni olib tashlash) va chunking qilamiz. OCR natijasida xato bormi, tekshirib korish kerak.
+
+--------------------------------------------------
+
+Savol 22: Sana 10 dan 15 ga ozgardi, unda nima qilamiz?
+
+Javob: Document ni yangilab, qayta index qilamiz: Qdrant dan eski chunk larni document ID bilan delete qilamiz, yangi chunk larning embedding ini olib saqlaymiz. LLM ni qayta train qilish shart emas.
+
+--------------------------------------------------
+
+Savol 23: Date ozgaryapti va u vaqtda user lar eski malumot bilan chalgimasligi uchun nima qilishimiz kerak?
+
+Javob:
+- Eski chunk larni delete qilish yoki yangilash.
+- Chunk larga metadata qoshish (version, updated_at) va Metadata Filtering bilan faqat eng yangisini qidirish.
+- Document ozgarganda automatic re-indexing qilish.
+- Javobda source va sanani korsatish.
+- System Instruction da eng yangi malumotni ishlat deb yozish.
