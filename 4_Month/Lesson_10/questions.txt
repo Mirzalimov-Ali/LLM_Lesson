@@ -1,0 +1,25 @@
+1. Embedding nima uchun kerak?
+--> Embedding matnni computer tushunadigan sonlar (vectorlar) kurinishiga utkizadi. Bu orqali matn larning manosini solishtirish va savolga mos malumotlarni topish mumkin buladi.
+
+2. Nima uchun chunking qilamiz?
+--> Katta hujjatlarni kichik bulaklarga ajratamiz. Chunki kichik bulaklardan kerakli malumotni aniqroq topish va LLM ga berish osonroq buladi.
+
+3. Vector search qanday ishlaydi?
+--> User savoli embedding orqali vectorga aylanadi. Keyin bu vector database dagi hujjat vectorlari bilan solishtiriladi va mano jihatdan eng uxshash malumotlarni topiladi.
+
+4. Qdrant qanday natija qaytaradi?
+--> User savoliga eng mos chunklarni, ularni matnini, ID sini va uxshashlik darajasini (score) qaytaradi.
+
+5. Top-K qanday tanlanadi?
+--> Top-K - User savoliga nechta eng mos chunk olinishi kerakligini belgilaydi. Buning uchun 3 yoki 5 kabi raqamlar berib, test qilib kurish kerak buladi. K juda kam bulsa kerakli malumot yetishmasligi, juda kup bulsa keraksiz malumotlar ham olinishi mumkin.
+
+6. Retrieved context qanday qilib LLM'ga uzatiladi?
+--> Qidiruv orqali topilgan chunklar birlashtirilib, prompt ichiga joylanadi. LLM shu malumotlardan foydalanib, user savoliga javob beradi.
+
+7. Tokenization va Chunkingni qanday farqi/ o’xshashliklari bor?
+--> Ikkalasi ham matnni kichik qismlarga ajratadi, lekin vazifasi boshqa
+     - Tokenization: Matnni model tushunadigan tokenlarga ajratadi.
+     - Chunking: Katta hujjatni qidirish va ishlatish qulay bulishi uchun kichik matn bulaklariga ajratadi.
+
+8. RAG systema qurayotganimizda user bergan savolga javobni LLM model o’rganishi kerakmi yoki yo’q? Javobni izohlang
+--> Yuq, LLM har bir javob ni urganishi kerak emas. RAG tizimi kerakli malumotlarni database dan topib, LLM ga beradi. LLM esa topilgan malumotlarni biz bergan promptlarni hisobga olgan holda javobni chiroyli va tushunarli formatga keltiradi. Bu jarayonda model qayta uqitilmaydi.
